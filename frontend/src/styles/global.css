@@ -253,3 +253,14 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* 动作输入、关联明细与回执 */
+.modal-note { color: var(--muted); font-size: 12px; margin: 0 0 12px; }
+.required-mark { color: #b42318; font-style: normal; margin-left: 2px; }
+.field-help { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.create-field select { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 6px; padding: 8px; font: inherit; }
+.related-panel { margin-top: 18px; border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 14px; }
+.related-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.related-head h3 { margin: 0 0 4px; }
+.success-text { color: #166534; }
+.legend-item { background: #e3ece2; }

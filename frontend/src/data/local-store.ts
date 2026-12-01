@@ -8,6 +8,15 @@ function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T
 }
 
+// 各模块当前的数据形状标记；浏览器里留着旧形状时，用新示例数据替换这一模块，其余模块照旧。
+const SHAPE_FIELDS: Record<string, string> = {
+  photo: '照片编号',
+  bundle: '班次',
+  review: '关联照片索引',
+  exportlog: '关联汇编',
+  bundleitem: '汇编登记编号',
+}
+
 function readStorage(): Record<string, EntryRow[]> {
   const fallback = clone(SEED_ROWS)
   if (typeof window === 'undefined' || !window.localStorage) {
@@ -20,7 +29,14 @@ function readStorage(): Record<string, EntryRow[]> {
   }
   try {
     const parsed = JSON.parse(raw) as Record<string, EntryRow[]>
-    return { ...fallback, ...parsed }
+    const merged: Record<string, EntryRow[]> = { ...fallback, ...parsed }
+    for (const [module, field] of Object.entries(SHAPE_FIELDS)) {
+      const rows = merged[module]
+      if (rows && rows.length && rows.every((row) => !(field in row))) {
+        merged[module] = fallback[module] ?? []
+      }
+    }
+    return merged
   } catch {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback))
     return fallback

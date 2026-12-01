@@ -14,6 +14,7 @@ import * as gear from './gear'
 import * as draft from './draft'
 import * as review from './review'
 import * as bundle from './bundle'
+import * as bundleitem from './bundleitem'
 import * as exportlog from './exportlog'
 import * as shift from './shift'
 
@@ -34,6 +35,7 @@ const DOMAINS = {
   draft,
   review,
   bundle,
+  bundleitem,
   exportlog,
   shift,
 }
